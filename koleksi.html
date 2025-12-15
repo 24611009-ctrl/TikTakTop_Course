@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Koleksi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <img src="img/logo.png" alt="Logo Tik Tak Top">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+
+    <li class="dropdown-parent">
+      <a href="#">Layanan ▼</a>
+      <ul class="dropdown">
+        <li><a href="pendaftaran.html">Pendaftaran Anggota</a></li>
+        <li><a href="informasi.html">Informasi Layanan</a></li>
+      </ul>
+    </li>
+
+    <li><a href="koleksi.html" class="active">Koleksi</a></li>
+  </ul>
+</nav>
+
+<div class="section-container">
+  <h2 class="page-title">Koleksi Kelas</h2>
+
+  <p class="section-desc">
+    Tik Tak Top Course menyediakan berbagai kelas terbaik untuk meningkatkan
+    keterampilan digital. Berikut beberapa koleksi kelas yang dapat diikuti
+    oleh peserta:
+  </p>
+
+  <ul class="collection-list">
+    <li>
+      Kelas Dasar Web
+      <button class="btn-detail" onclick="showDetail('web')">Lihat Detail</button>
+    </li>
+
+    <li>
+      Kelas Python Pemula
+      <button class="btn-detail" onclick="showDetail('python')">Lihat Detail</button>
+    </li>
+
+    <li>
+      Kelas Excel untuk Data
+      <button class="btn-detail" onclick="showDetail('excel')">Lihat Detail</button>
+    </li>
+
+    <li>
+      Kelas Desain Grafis
+      <button class="btn-detail" onclick="showDetail('desain')">Lihat Detail</button>
+    </li>
+  </ul>
+</div>
+
+<div id="detailBox" class="detail-box">
+  <h3 id="detailTitle"></h3>
+  <p id="detailDesc"></p>
+  <button onclick="closeDetail()">Tutup</button>
+</div>
+
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>Alamat: Jl. Palagan No.22, Yogyakarta</p>
+  <p>Contact: 0812-3456-7890</p>
+  <p>Sosial Media: @tiktaktop_course</p>
+</footer>
+
+</body>
+</html>
+
+<script src="script.js"></script>

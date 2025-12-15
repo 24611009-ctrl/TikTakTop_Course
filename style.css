@@ -1,0 +1,376 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --gold: #C7A27A;        
+  --gold-soft: #DCC3A1;   
+  --brown-dark: #5B4636; 
+  --brown: #8C6F58;       
+  --beige: #F3E9DD;       
+  --text-light: #fff;
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--beige);
+  color: var(--brown-dark);
+  line-height: 1.7;
+}
+
+/* ============================
+   NAVBAR
+============================ */
+nav {
+  width: 100%;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--brown-dark);
+  border-bottom: 2px solid var(--gold);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav img {
+  width: 45px;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 28px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--gold-soft);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  position: relative;
+  transition: var(--transition);
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--gold);
+  transition: var(--transition);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+/* ----------------------------
+       DROPDOWN MENU
+-----------------------------*/
+.dropdown-parent {
+  position: relative;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 28px;
+  left: 0;
+  background: var(--brown-dark);
+  border-radius: 10px;
+  list-style: none;
+  padding: 10px 0;
+  min-width: 180px;
+  border: 1px solid var(--brown);
+}
+
+.dropdown li a {
+  display: block;
+  padding: 10px 20px;
+  color: var(--gold-soft);
+  font-weight: 500;
+}
+
+.dropdown li a:hover {
+  background: var(--gold-soft);
+  color: var(--brown-dark);
+}
+
+/* tampilkan saat hover */
+.dropdown-parent:hover .dropdown {
+  display: block;
+}
+
+
+/* ============================
+   JUMBOTRON
+============================ */
+.jumbotron {
+  height: 550px;
+  background: linear-gradient(
+    135deg,
+    var(--brown-dark),
+    var(--brown),
+    var(--brown-dark)
+  );
+  color: var(--gold-soft);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 48px;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  text-align: center;
+  padding: 30px;
+  position: relative;
+  line-height: 1.2;
+}
+
+.jumbotron::after,
+.jumbotron::before {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+}
+
+.jumbotron::after {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, var(--gold-soft) 0%, transparent 70%);
+  top: -60px;
+  right: -40px;
+}
+
+.jumbotron::before {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+  opacity: 0.08;
+  bottom: -70px;
+  left: -50px;
+}
+
+/* ============================
+   FORM CONTAINER
+============================ */
+form {
+  background: #fff;
+  width: 92%;
+  max-width: 520px;
+  margin: 70px auto;
+  padding: 40px;
+  border-radius: 18px;
+  border: 2px solid var(--gold);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  transition: var(--transition);
+}
+
+form:hover {
+  box-shadow: 0 12px 40px rgba(199, 162, 122, 0.35);
+}
+
+form label {
+  font-weight: 600;
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+  color: var(--brown-dark);
+}
+
+/* ============================
+   FORM INPUTS
+============================ */
+form input,
+form select,
+form textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0 20px;
+  border-radius: 12px;
+  border: 1.8px solid var(--brown);
+  background: #FFF4E6;
+  font-size: 15px;
+  font-family: "Poppins", sans-serif;
+  transition: var(--transition);
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 6px var(--gold-soft);
+  outline: none;
+}
+
+/* ============================
+   BUTTON
+============================ */
+button {
+  width: 100%;
+  padding: 16px;
+  background: var(--gold);
+  color: var(--brown-dark);
+  border: none;
+  font-weight: 700;
+  font-size: 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: "Playfair Display", serif;
+}
+
+button:hover {
+  background: var(--gold-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(199, 162, 122, 0.4);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* ============================
+   FOOTER
+============================ */
+footer {
+  margin-top: 80px;
+  background: var(--brown-dark);
+  color: var(--gold-soft);
+  padding: 50px 20px;
+  text-align: center;
+  border-top: 2px solid var(--gold);
+  font-family: "Poppins", sans-serif;
+}
+
+footer p {
+  margin: 8px 0;
+}
+
+/* ============================
+   RESPONSIVE
+============================ */
+@media (max-width: 768px) {
+  nav {
+    padding: 12px 20px;
+  }
+
+  nav ul {
+    gap: 14px;
+  }
+
+  .jumbotron {
+    height: 380px;
+    font-size: 32px;
+    padding: 20px;
+  }
+
+  form {
+    padding: 30px 20px;
+    width: 95%;
+  }
+}
+
+/* ============================
+   INFO BOX STYLING
+============================ */
+.info-box {
+  max-width: 800px;
+  margin: 35px auto;
+  padding: 28px;
+  background: #f5e9dc;
+  border-radius: 14px;
+  border: 2px solid var(--gold);
+  color: var(--brown-dark);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.info-box ul {
+  margin: 15px 0 15px 20px;
+}
+
+.info-box p {
+  margin-bottom: 12px;
+}
+
+/* ============================
+   PAGE TITLE (CENTER)
+============================ */
+.page-title {
+  text-align: center;
+  margin-top: 50px;
+  font-size: 32px;
+  font-family: "Playfair Display", serif;
+  color: var(--brown-dark);
+  margin-bottom: 20px;
+}
+
+/* ===== SECTION STYLE ===== */
+.section-container {
+  max-width: 750px;
+  margin: 60px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.page-title {
+  font-size: 28px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.section-desc {
+  font-size: 16px;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.collection-list {
+  list-style: none;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+.collection-list li {
+  margin: 6px 0;
+}
+
+.detail-box {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #f8f1e7;
+  color: #5c4033;
+  padding: 25px;
+  width: 350px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  z-index: 9999;
+  text-align: center;
+}
+
+.detail-box button {
+  margin-top: 15px;
+  padding: 8px 15px;
+  border: none;
+  background-color: #c9a77d;
+  color: #3a2e2e;
+  border-radius: 6px;
+  cursor: pointer;
+}
